@@ -1,0 +1,27 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compile and run silently",
+            "type": "shell",
+            "command": "cmd.exe",
+            "args": [
+                "/c",
+                "g++ \"${file}\" -o \"%TEMP%\\temp.exe\" && \"%TEMP%\\temp.exe\" < \"${fileDirname}\\input.txt\" > \"${fileDirname}\\output.txt\" && del \"%TEMP%\\temp.exe\""
+            ],
+            "presentation": {
+                "reveal": "never",
+                "echo": false,
+                "focus": false,
+                "panel": "shared"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        }
+    ]
+}
